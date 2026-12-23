@@ -1,5 +1,5 @@
-# Static site: publish the repository root, nothing to build.
-# This overrides the build settings saved in the Netlify dashboard.
+# Static site, nothing to compile. The Netlify project still deploys the "dist"
+# folder of the previous site, so copy the committed files there.
 [build]
-  command = "echo 'Static site, no build step'"
-  publish = "."
+  command = "mkdir -p dist && git archive HEAD | tar -x -C dist"
+  publish = "dist"
