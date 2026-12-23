@@ -1,0 +1,5 @@
+# Static site: publish the repository root, nothing to build.
+# This overrides the build settings saved in the Netlify dashboard.
+[build]
+  command = "echo 'Static site, no build step'"
+  publish = "."
