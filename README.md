@@ -1,17 +1,27 @@
 # miguelpitarch.com
 
-Personal portfolio of Miguel Pitarch, freelance software developer & designer.
+Personal site of Miguel Pitarch, a solo founder building in public.
 
-Static site: plain HTML, CSS and JavaScript with [GSAP](https://gsap.com) + ScrollTrigger and [Lenis](https://lenis.darkroom.engineering) for smooth scrolling. No build step.
+React, Vite, Tailwind CSS and [shadcn/ui](https://ui.shadcn.com). The build prerenders the page to static HTML.
+
+## Update the site
+
+MRR, projects, the log and social links all live in `src/data.ts`. For a new month, add a line to `mrr`:
+
+```ts
+export const mrr = {
+  "2026-12": 0,
+  "2027-01": 45,
+}
+```
 
 ## Run locally
 
 ```bash
-python3 -m http.server 5173
+npm install
+npm run dev
 ```
 
-Then open http://localhost:5173.
+`npm run build` checks types and writes the site to `dist/`.
 
-## Font
-
-The design uses **PP Neue Montreal** (free for personal use at pangrampangram.com). Put `PPNeueMontreal-Book.woff2`, `PPNeueMontreal-Thin.woff2` and `PPNeueMontreal-Bold.woff2` in `fonts/`. Without them the site falls back to Inter Tight.
+The GitHub graph comes from `api/contributions.ts`, a Vercel function that reads the public contribution calendar and caches it for six hours. `npm run dev` doesn't serve it, so the page shows its fallback text there.
