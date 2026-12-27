@@ -90,13 +90,13 @@ export default function App() {
           <Section id="mrr" title="Road to first $1K MRR" aside={monthLabel(latestMonth)}>
             <Card className="gap-0 p-5 shadow-none sm:p-6">
               <p className="flex items-baseline gap-2 tabular-nums">
-                <span className="text-5xl font-semibold tracking-tight">{money(current)}</span>
+                <span className="text-3xl font-semibold tracking-tight">{money(current)}</span>
                 <span className="text-muted-foreground">of {money(goal)}/mo</span>
               </p>
               <Progress
                 value={progress}
                 aria-label="Progress to the MRR goal"
-                className="mt-5 mb-8 bg-muted [&>[data-slot=progress-indicator]]:bg-money"
+                className="mt-3 mb-4 h-1.5 bg-muted [&>[data-slot=progress-indicator]]:bg-money"
               />
               <MrrChart />
             </Card>

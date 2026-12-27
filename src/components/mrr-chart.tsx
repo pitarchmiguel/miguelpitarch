@@ -4,7 +4,7 @@ import { money, monthLabel, twelveMonths } from "@/lib/format"
 import { cn } from "@/lib/utils"
 
 const months = twelveMonths(chartStart)
-const ceiling = Math.max(goal, ...Object.values(mrr)) * 1.15
+const ceiling = Math.max(goal, ...Object.values(mrr)) * 1.25
 const height = (value: number) => `${(value / ceiling) * 100}%`
 
 export function MrrChart() {
@@ -12,7 +12,7 @@ export function MrrChart() {
 
   return (
     <div>
-      <div className="relative h-52 border-b">
+      <div className="relative h-24 border-b">
         <div
           className="absolute inset-x-0 border-t border-dashed border-muted-foreground/50"
           style={{ bottom: height(goal) }}
@@ -61,7 +61,7 @@ export function MrrChart() {
         ))}
       </div>
 
-      <p className="mt-4 text-sm text-muted-foreground tabular-nums" aria-hidden="true">
+      <p className="mt-2 text-xs text-muted-foreground tabular-nums" aria-hidden="true">
         {active
           ? `${monthLabel(active)}: ${mrr[active] === undefined ? "not yet" : money(mrr[active])}`
           : "I’ll update this as revenue comes in."}
