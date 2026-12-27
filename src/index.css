@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --background: #fafaf8;
+  --foreground: #171a16;
+  --card: #ffffff;
+  --card-foreground: #171a16;
+  --primary: #171a16;
+  --primary-foreground: #fafaf8;
+  --secondary: #efefeb;
+  --secondary-foreground: #171a16;
+  --muted: #efefeb;
+  --muted-foreground: #62675f;
+  --accent: #efefeb;
+  --accent-foreground: #171a16;
+  --destructive: #c4321c;
+  --border: #e3e3dd;
+  --input: #e3e3dd;
+  --ring: #1a8245;
+  --money: #1a8245;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #111311;
+  --foreground: #f1f3ef;
+  --card: #191c19;
+  --card-foreground: #f1f3ef;
+  --primary: #f1f3ef;
+  --primary-foreground: #111311;
+  --secondary: #262a26;
+  --secondary-foreground: #f1f3ef;
+  --muted: #262a26;
+  --muted-foreground: #a0a69c;
+  --accent: #262a26;
+  --accent-foreground: #f1f3ef;
+  --destructive: #ef6a55;
+  --border: #2b302b;
+  --input: #363c36;
+  --ring: #36a963;
+  --money: #36a963;
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-money: var(--money);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
