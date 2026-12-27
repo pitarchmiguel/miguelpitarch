@@ -54,3 +54,5 @@ export const socials = [
   { name: "Instagram", handle: "@itspitarch", url: "https://www.instagram.com/itspitarch/" },
   { name: "LinkedIn", handle: "miguelpitarch", url: "https://www.linkedin.com/in/miguelpitarch/" },
 ] as const
+
+export const github = { handle: "pitarchmiguel", url: "https://github.com/pitarchmiguel" }

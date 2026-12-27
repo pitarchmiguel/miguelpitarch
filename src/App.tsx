@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { GithubActivity } from "@/components/github-activity"
 import { MrrChart } from "@/components/mrr-chart"
 import { ProjectCard } from "@/components/project-card"
 import { SocialIcon } from "@/components/social-icon"
@@ -6,14 +7,14 @@ import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Progress } from "@/components/ui/progress"
-import { clientWork, email, goal, log, mrr, products, socials } from "@/data"
+import { clientWork, email, github, goal, log, mrr, products, socials } from "@/data"
 import { money, monthLabel } from "@/lib/format"
 
 const latestMonth = Object.keys(mrr).sort().at(-1)!
 const current = mrr[latestMonth]
 const progress = Math.min(100, (current / goal) * 100)
 
-function Section({ id, title, aside, children }: { id: string; title: string; aside?: string; children: ReactNode }) {
+function Section({ id, title, aside, children }: { id: string; title: string; aside?: ReactNode; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`}>
       <div className="mb-4 flex items-baseline justify-between gap-4 border-b pb-3">
@@ -84,7 +85,7 @@ export default function App() {
   return (
     <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-10 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16 lg:pt-14">
       <Profile />
-      <div>
+      <div className="min-w-0">
         <main className="space-y-14">
           <Section id="mrr" title="Road to first $1K MRR" aside={monthLabel(latestMonth)}>
             <Card className="gap-0 p-5 shadow-none sm:p-6">
@@ -118,6 +119,19 @@ export default function App() {
                 </li>
               ))}
             </ul>
+          </Section>
+
+          <Section
+            id="github"
+            title="GitHub"
+            aside={
+              <a href={github.url} className="inline-flex items-center gap-1.5 hover:text-foreground [&_svg]:size-3.5">
+                <SocialIcon name="GitHub" />
+                {github.handle}
+              </a>
+            }
+          >
+            <GithubActivity />
           </Section>
 
           <Section id="log" title="Log">

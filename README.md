@@ -23,3 +23,5 @@ npm run dev
 ```
 
 `npm run build` checks types and writes the site to `dist/`.
+
+The GitHub graph comes from `api/contributions.ts`, a Vercel function that reads the public contribution calendar and caches it for six hours. `npm run dev` doesn't serve it, so the page shows its fallback text there.
