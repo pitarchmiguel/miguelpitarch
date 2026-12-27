@@ -11,6 +11,7 @@
   --wrap: 68rem;
   --radius: 1.25rem;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -96,6 +97,7 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
   min-height: 2.85rem;
   padding: 0.7rem 1.15rem;
   border-radius: 999px;
@@ -103,10 +105,30 @@ a {
   color: #fff;
   font-weight: 650;
   text-decoration: none;
+  box-shadow: 0 1px 0 rgba(27, 33, 24, 0.08);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), background 0.2s ease;
 }
 
-.btn:hover {
+.btn:hover,
+.btn:focus-visible {
   background: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(27, 33, 24, 0.16);
+}
+
+.btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(27, 33, 24, 0.12);
+}
+
+.btn__arrow {
+  display: inline-block;
+  transition: transform 0.2s var(--ease);
+}
+
+.btn:hover .btn__arrow,
+.btn:focus-visible .btn__arrow {
+  transform: translateX(3px);
 }
 
 .btn--small {
@@ -315,8 +337,66 @@ h2 {
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .js .hero-enter {
+    opacity: 0;
+    transform: translateY(0.85rem);
+    animation: hero-in 0.7s var(--ease) forwards;
+  }
+
+  .js .hero__photo.hero-enter {
+    animation-delay: 0.04s;
+  }
+
+  .js .hero__copy .hero-enter:nth-child(1) { animation-delay: 0.12s; }
+  .js .hero__copy .hero-enter:nth-child(2) { animation-delay: 0.2s; }
+  .js .hero__copy .hero-enter:nth-child(3) { animation-delay: 0.28s; }
+  .js .hero__copy .hero-enter:nth-child(4) { animation-delay: 0.36s; }
+  .js .hero__copy .hero-enter:nth-child(5) { animation-delay: 0.44s; }
+
+  .js .hero-enter.hero-done {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .js.motion-ready .reveal,
+  .js.motion-ready .log li {
+    opacity: 0;
+    transform: translateY(0.9rem);
+    transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js.motion-ready .reveal.is-visible,
+  .js.motion-ready .log li.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .mrr__fill {
+    transition: width 0.9s var(--ease);
+  }
+}
+
+@keyframes hero-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .btn,
+  .btn__arrow,
+  .btn:hover,
+  .btn:focus-visible,
+  .btn:active {
+    transition: none;
+    transform: none;
   }
 }

@@ -2,7 +2,7 @@
 
 Personal site of Miguel Pitarch, a solo founder in Spain building small SaaS tools and automations with AI.
 
-Static site: plain HTML and CSS, with a few lines of JavaScript for the MRR tracker. No build step.
+Static site: plain HTML and CSS, with a small script for the MRR tracker and light motion. No build step. Content stays visible if JavaScript is off, and motion is reduced when the visitor prefers that.
 
 ## Run locally
 
