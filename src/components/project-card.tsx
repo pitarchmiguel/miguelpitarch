@@ -26,11 +26,13 @@ export function ProjectCard({ project }: { project: Project }) {
           )}
         </h3>
         {status && <Badge variant="secondary">{status}</Badge>}
-        {url && <ArrowUpRight className="ml-auto size-4 text-muted-foreground" aria-hidden="true" />}
+        {mrr !== undefined && (
+          <Badge variant="outline" className="ml-auto text-money tabular-nums">
+            {money(mrr)}/mo
+          </Badge>
+        )}
+        {url && <ArrowUpRight className="size-4 text-muted-foreground" aria-hidden="true" />}
       </div>
-      {mrr !== undefined && (
-        <p className="text-sm font-medium text-money tabular-nums">{money(mrr)}/mo</p>
-      )}
       <p className="text-sm text-pretty text-muted-foreground">{description}</p>
     </Card>
   )

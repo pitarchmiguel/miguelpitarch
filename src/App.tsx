@@ -15,9 +15,9 @@ const progress = Math.min(100, (current / goal) * 100)
 
 function Section({ id, title, aside, children }: { id: string; title: string; aside?: string; children: ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 pt-16">
-      <div className="mb-5 flex items-baseline justify-between gap-4">
-        <h2 id={`${id}-title`} className="text-xl font-semibold tracking-tight">
+    <section id={id} aria-labelledby={`${id}-title`}>
+      <div className="mb-4 flex items-baseline justify-between gap-4 border-b pb-3">
+        <h2 id={`${id}-title`} className="font-medium">
           {title}
         </h2>
         {aside && <p className="text-sm text-muted-foreground tabular-nums">{aside}</p>}
@@ -27,132 +27,133 @@ function Section({ id, title, aside, children }: { id: string; title: string; as
   )
 }
 
+function Profile() {
+  return (
+    <header className="lg:sticky lg:top-14 lg:self-start">
+      <div className="flex items-start justify-between">
+        <img
+          src="/assets/miguel-avatar.webp"
+          width={80}
+          height={80}
+          alt="Miguel Pitarch"
+          className="size-20 rounded-full"
+        />
+        <ThemeToggle />
+      </div>
+      <h1 className="mt-5 text-3xl font-semibold tracking-tight">Miguel Pitarch</h1>
+      <div className="mt-3 max-w-md space-y-4 text-pretty text-muted-foreground">
+        <p>I build small, boring AI tools that save people time.</p>
+        <p>
+          Solo founder in Spain, chasing my first{" "}
+          <strong className="font-medium text-foreground">{money(goal)}</strong> in monthly
+          recurring revenue. I share the real numbers here.
+        </p>
+        <p>
+          I also build software for clients:{" "}
+          <a
+            href={`mailto:${email}`}
+            className="text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground"
+          >
+            {email}
+          </a>
+        </p>
+      </div>
+      <Button asChild className="mt-6">
+        <a href={socials[0].url}>
+          <SocialIcon name="X" />
+          Follow {socials[0].handle}
+        </a>
+      </Button>
+      <ul className="mt-4 -ml-2.5 flex flex-wrap">
+        {socials.slice(1).map(({ name, url }) => (
+          <li key={name}>
+            <Button asChild variant="ghost" size="sm" className="text-muted-foreground">
+              <a href={url}>
+                <SocialIcon name={name} />
+                {name}
+              </a>
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </header>
+  )
+}
+
 export default function App() {
   return (
-    <div id="top">
-      <header className="sticky top-0 z-10 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-5">
-          <a href="#top" className="mr-auto font-semibold tracking-tight">
-            Miguel Pitarch
-          </a>
-          <nav className="flex max-sm:hidden" aria-label="Main">
-            <Button asChild variant="ghost" size="sm"><a href="#mrr">MRR</a></Button>
-            <Button asChild variant="ghost" size="sm"><a href="#projects">Projects</a></Button>
-            <Button asChild variant="ghost" size="sm"><a href="#log">Log</a></Button>
-          </nav>
-          <ThemeToggle />
-          <Button asChild size="sm" className="ml-1">
-            <a href={socials[0].url}>Follow on X</a>
-          </Button>
-        </div>
-      </header>
+    <div className="mx-auto grid max-w-6xl gap-12 px-5 pt-10 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16 lg:pt-14">
+      <Profile />
+      <div>
+        <main className="space-y-14">
+          <Section id="mrr" title="Road to first $1K MRR" aside={monthLabel(latestMonth)}>
+            <Card className="gap-0 p-5 shadow-none sm:p-6">
+              <p className="flex items-baseline gap-2 tabular-nums">
+                <span className="text-5xl font-semibold tracking-tight">{money(current)}</span>
+                <span className="text-muted-foreground">of {money(goal)}/mo</span>
+              </p>
+              <Progress
+                value={progress}
+                aria-label="Progress to the MRR goal"
+                className="mt-5 mb-8 bg-muted [&>[data-slot=progress-indicator]]:bg-money"
+              />
+              <MrrChart />
+            </Card>
+          </Section>
 
-      <main className="mx-auto max-w-2xl px-5 pb-20">
-        <section className="pt-14 sm:pt-20" aria-labelledby="hero-title">
-          <img
-            src="/assets/miguel-avatar.webp"
-            width={96}
-            height={96}
-            alt="Miguel Pitarch"
-            className="size-24 rounded-full"
-          />
-          <h1 id="hero-title" className="mt-6 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            I build small, boring AI tools that save people time.
-          </h1>
-          <p className="mt-5 max-w-xl text-lg text-pretty text-muted-foreground">
-            I’m Miguel, a solo founder in Spain. I’m chasing my first {money(goal)} in monthly
-            recurring revenue, and I share the real numbers here.
-          </p>
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {socials.map(({ name, handle, url }) => (
-              <li key={name}>
-                <Button asChild variant="outline">
-                  <a href={url} aria-label={`${name}, ${handle}`}>
-                    <SocialIcon name={name} />
-                    {handle}
-                  </a>
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </section>
+          <Section id="projects" title="My products">
+            <div className="grid gap-3">
+              {products.map((project) => (
+                <ProjectCard key={project.name} project={project} />
+              ))}
+            </div>
+          </Section>
 
-        <Section id="mrr" title="Road to first $1K MRR" aside={monthLabel(latestMonth)}>
-          <Card className="gap-0 p-5 shadow-none sm:p-6">
-            <p className="flex items-baseline gap-2 tabular-nums">
-              <span className="text-5xl font-semibold tracking-tight">{money(current)}</span>
-              <span className="text-muted-foreground">of {money(goal)}/mo</span>
-            </p>
-            <Progress
-              value={progress}
-              aria-label="Progress to the MRR goal"
-              className="mt-5 mb-8 bg-muted [&>[data-slot=progress-indicator]]:bg-money"
-            />
-            <MrrChart />
-          </Card>
-        </Section>
+          <Section id="clients" title="Past work" aside={`${clientWork.length} projects`}>
+            <ul className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {clientWork.map(({ name, description, url }) => (
+                <li key={name}>
+                  <h3 className="font-medium">{url ? <a href={url} className="hover:underline">{name}</a> : name}</h3>
+                  <p className="text-sm text-muted-foreground">{description}</p>
+                </li>
+              ))}
+            </ul>
+          </Section>
 
-        <Section id="projects" title="My products">
-          <div className="grid gap-3">
-            {products.map((project) => (
-              <ProjectCard key={project.name} project={project} />
-            ))}
-          </div>
-        </Section>
+          <Section id="log" title="Log">
+            <ol className="border-l">
+              {log.map(({ date, text }) => (
+                <li key={date + text} className="relative pb-6 pl-6 last:pb-0">
+                  <span className="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-foreground" aria-hidden="true" />
+                  <time dateTime={date} className="text-sm text-muted-foreground">
+                    {monthLabel(date)}
+                  </time>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </Section>
 
-        <Section id="clients" title="Past work" aside={`${clientWork.length} projects`}>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {clientWork.map((project) => (
-              <ProjectCard key={project.name} project={project} />
-            ))}
-          </div>
-        </Section>
-
-        <Section id="log" title="Log">
-          <ol className="border-l">
-            {log.map(({ date, text }) => (
-              <li key={date + text} className="relative pb-6 pl-6 last:pb-0">
-                <span className="absolute top-1.5 -left-[4.5px] size-2 rounded-full bg-foreground" aria-hidden="true" />
-                <time dateTime={date} className="text-sm text-muted-foreground">
-                  {monthLabel(date)}
-                </time>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
-        </Section>
-
-        <Section id="offline" title="Away from the keyboard">
-          <Card className="grid gap-0 overflow-hidden p-0 shadow-none sm:grid-cols-2">
-            <img
-              src="/assets/miguel-trail-720.webp"
-              width={720}
-              height={1027}
-              loading="lazy"
-              alt="Miguel trail running uphill on a grassy path"
-              className="aspect-[4/3] size-full object-cover object-[50%_48%]"
-            />
-            <p className="self-center p-6 text-lg text-pretty">
-              When I’m not building, I’m usually trail running or at CrossFit.
-            </p>
-          </Card>
-        </Section>
-
-        <Section id="contact" title="Need something built?">
-          <p className="max-w-xl text-pretty text-muted-foreground">
-            I also design and develop software for clients. Tell me what you need.
-          </p>
-          <Button asChild size="lg" className="mt-5">
-            <a href={`mailto:${email}`}>{email}</a>
-          </Button>
-        </Section>
-      </main>
-
-      <footer className="border-t">
-        <p className="mx-auto max-w-2xl px-5 py-8 text-sm text-muted-foreground">
+          <Section id="offline" title="Away from the keyboard">
+            <Card className="grid gap-0 overflow-hidden p-0 shadow-none sm:grid-cols-2">
+              <img
+                src="/assets/miguel-trail-720.webp"
+                width={720}
+                height={1027}
+                loading="lazy"
+                alt="Miguel trail running uphill on a grassy path"
+                className="aspect-[4/3] size-full object-cover object-[50%_48%]"
+              />
+              <p className="self-center p-6 text-lg text-pretty">
+                When I’m not building, I’m usually trail running or at CrossFit.
+              </p>
+            </Card>
+          </Section>
+        </main>
+        <footer className="mt-14 border-t py-8 text-sm text-muted-foreground">
           © 2026 Miguel Pitarch
-        </p>
-      </footer>
+        </footer>
+      </div>
     </div>
   )
 }
